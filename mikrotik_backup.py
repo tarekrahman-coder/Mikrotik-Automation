@@ -1,50 +1,41 @@
 from netmiko import ConnectHandler
 import os
+import csv
 from datetime import datetime
-
-private_key_v7 = os.path.expanduser(r"~\.ssh\id_rsa")
-private_key_v6 = os.path.expanduser(r"~\.ssh\mikrotik_rsa")
 
 routers = [
     {
-        'device_type': 'mikrotik_routeros',
-        'host': '10.41.200.200',
+        "device_type": 'mikrotik_routeros',
+        "host": "10.41.200.200",
         'username': 'eleven',
-        'use_keys': True,
-        'key_file': private_key_v7
-    },
-    {
-        'device_type': 'mikrotik_routeros',
-        'host': '10.41.200.201',
+        'password': 'eveng-#2026',
+        'port': 22
+     },
+      {
+        "device_type": 'mikrotik_routeros',
+        "host": "10.41.200.201",
         'username': 'eleven',
-        'use_keys': True,
-        'key_file': private_key_v6,
-        'disabled_algorithms': {
-        'pubkeys': ['rsa-sha2-256', 'rsa-sha2-512']
-    }
-    },
-     {
-        'device_type': 'mikrotik_routeros',
-        'host': '10.41.200.202',
+        'password': 'eveng-#2026',
+        'port': 22
+     },
+      {
+        "device_type": 'mikrotik_routeros',
+        "host": "10.41.200.202",
         'username': 'eleven',
-        'use_keys': True,
-        'key_file': private_key_v7
-    },
-    {
-        'device_type': 'mikrotik_routeros',
-        'host': '10.41.200.203',
+        'password': 'eveng-#2026',
+        'port': 22
+     },
+      {
+        "device_type": 'mikrotik_routeros',
+        "host": "10.41.200.203",
         'username': 'eleven',
-        'use_keys': True,
-        'key_file': private_key_v6,
-        'disabled_algorithms': {
-        'pubkeys': ['rsa-sha2-256', 'rsa-sha2-512']
-    }
-      
-    }
+        'password': 'eveng-#2026',
+        'port': 22
+     }
 ]
 
-
 def take_backup(router):
+
     try:
         print(f'Connecting to: {router['host']}')
         
@@ -79,6 +70,13 @@ def take_backup(router):
 
 
 
+
+# with open('routers.csv', mode='r') as csv_file:
+#     routers = csv.DictReader(csv_file)
+#     for router in routers:
+#         if 'port' in router:
+#             router['port'] = int(router['port'])
+#         take_backup(router)
 
 for router in routers:
     take_backup(router)
