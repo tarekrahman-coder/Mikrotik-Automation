@@ -1,0 +1,15 @@
+# Security: NEVER upload these
+routers.csv
+id_rsa
+id_rsa.pub
+*.rsc
+set_ssh-key.py
+
+# unnessary directory
+Backups/
+.vscode/
+
+
+# Python junk
+__pycache__/
+.venv/
